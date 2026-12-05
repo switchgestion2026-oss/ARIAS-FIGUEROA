@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudio Jurídico Arias Figueroa Campo · Abogados en CABA</title>
+<title>Estudio Jurídico Arias - Figueroa Campo · Abogados en CABA</title>
 <meta name="description" content="Abogados de Familia y Laboral en CABA. También Civil, Sucesiones, Ciudadanías y más. Atención presencial y virtual. Consultá por WhatsApp.">
 <meta name="theme-color" content="#20382F">
-<link rel="canonical" href="https://DOMINIO-PENDIENTE/">
+<link rel="canonical" href="https://estudioariasfigueroa.com.ar/">
+<meta property="og:url" content="https://estudioariasfigueroa.com.ar/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:title" content="Estudio Jurídico Arias Figueroa Campo">
+<meta property="og:title" content="Estudio Jurídico Arias - Figueroa Campo">
 <meta property="og:description" content="Abogados de Familia y Laboral en CABA. Atención cercana, clara y comprometida.">
-<meta property="og:image" content="hero.webp">
+<meta property="og:image" content="https://estudioariasfigueroa.com.ar/hero.webp">
 <link rel="icon" href="logo.webp">
 <!-- Google Tag Manager: pegar acá el snippet del <head> cuando esté la cuenta -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,8 +77,9 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);line-height:1}
 .brand-rule{width:1px;height:40px;background:var(--gold)}
 .brand small{display:block;font-size:13px;letter-spacing:.06em;opacity:.85;margin-bottom:3px}
-.brand strong{display:block;font-weight:500;font-size:21px;letter-spacing:.08em}
+.brand strong{display:block;font-weight:600;font-size:15px;letter-spacing:.04em;white-space:nowrap;color:var(--gold-2)}
 .brand strong span{color:var(--gold-2)}
+.brand small{color:#fff}
 .menu-btn{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer;z-index:2}
 .menu-btn span{height:1.5px;background:var(--cream);transition:transform .25s}
 .menu-btn[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
@@ -208,7 +210,9 @@ body.menu-open{overflow:hidden}
 .faq-a p{padding:0 0 24px;color:var(--muted);max-width:660px}
 
 /* CTA final */
-.cta-final{position:relative;background:var(--deep);color:var(--cream);text-align:center;overflow:hidden}
+.cta-final{position:relative;isolation:isolate;background:var(--deep);color:var(--cream);text-align:center;overflow:hidden}
+.cta-final .wrap{position:relative}
+.cta-map{position:absolute;inset:-20%;z-index:-1;opacity:.06;transform:rotate(-8deg);background-image:repeating-linear-gradient(0deg,transparent 0 86px,var(--gold-2) 86px 89px),repeating-linear-gradient(90deg,transparent 0 132px,var(--gold-2) 132px 136px),repeating-linear-gradient(0deg,transparent 0 28px,rgba(213,188,137,.5) 28px 29px)}
 .cta-final::before,.cta-final::after{content:"";position:absolute;width:200px;height:96px;background-image:radial-gradient(rgba(213,188,137,.4) 1px,transparent 1.4px);background-size:12px 12px}
 .cta-final::before{top:40px;left:var(--gutter)}
 .cta-final::after{bottom:40px;right:var(--gutter)}
@@ -273,7 +277,7 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
   .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--gold-2);transition:right .25s}
   .nav a:not(.btn):hover::after{right:0}
   .nav .btn{margin:0 0 0 8px;min-height:46px;padding:0 20px;font-size:16px}
-  .brand strong{font-size:24px}
+  .brand strong{font-size:22px}
   .hero{min-height:clamp(560px,100svh,900px)}
   .hero-frame{inset:calc(var(--header-h) + 24px) 24px 40px}
   .hero-dots{right:56px;top:calc(var(--header-h) + 52px);width:180px;height:72px}
@@ -289,6 +293,7 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+@media (max-width:767px){.cta-final::before,.cta-final::after{display:none}}
 /* Asistente de consulta */
 .wiz{width:min(560px,100%);max-height:min(92dvh,720px);padding:0;border:0;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(20,40,32,.35);overflow:auto}
 .wiz::backdrop{background:rgba(20,40,32,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -347,9 +352,9 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
 
 <header class="header">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Estudio Jurídico Arias Figueroa Campo, inicio">
+    <a class="brand" href="#inicio" aria-label="Estudio Jurídico Arias - Figueroa Campo, inicio">
       <span class="brand-rule" aria-hidden="true"></span>
-      <span><small>Estudio Jurídico</small><strong>ARIAS <span>FIGUEROA</span></strong></span>
+      <span><small>Estudio Jurídico</small><strong>ARIAS · <span>FIGUEROA CAMPO</span></strong></span>
     </a>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Navegación principal">
@@ -379,7 +384,7 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
           <a class="btn btn-gold" href="https://wa.me/5491139750033" data-wa="" data-area="hero"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Consultá por WhatsApp</a>
           <a class="btn btn-ghost" href="#areas">Ver áreas de práctica</a>
         </div>
-        <p class="hero-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ciudad de Buenos Aires · Atención presencial y virtual</p>
+        <p class="hero-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Microcentro, CABA · Cerca de Tribunales · Presencial y virtual</p>
       </div>
     </div>
   </section>
@@ -569,7 +574,7 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
       <div class="faq-list reveal">
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false" aria-controls="faq-1">¿Atienden de forma presencial o virtual?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="faq-a" id="faq-1"><p>De las dos formas. Podés venir al estudio en la Ciudad de Buenos Aires o hacer la consulta de forma virtual, desde donde estés.</p></div>
+          <div class="faq-a" id="faq-1"><p>De las dos formas. Podés venir al estudio, en el Microcentro porteño, cerca de Tribunales, o hacer la consulta de forma virtual, desde donde estés. El día y el horario los coordinamos por WhatsApp.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false" aria-controls="faq-2">¿Cómo hago una consulta?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
@@ -589,6 +594,7 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
 
   <!-- CTA FINAL -->
   <section class="section cta-final">
+    <span class="cta-map" aria-hidden="true"></span>
     <div class="wrap reveal">
       <p class="kicker" style="justify-content:center">Estamos para escucharte</p>
       <h2>¿Necesitás asesoramiento legal? <em>Contanos tu situación.</em></h2>
@@ -608,7 +614,7 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
         <a class="c-card c-main" href="https://wa.me/5491139750033" data-wa="" data-area="contacto"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg><span><small>WhatsApp</small><strong>11 3975-0033</strong></span></a>
         <a class="c-card" href="mailto:estudioariasfigueroa@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span><small>Email</small><strong>estudioariasfigueroa@gmail.com</strong></span></a>
         <!-- PROVISORIO: completar dirección y horarios -->
-        <div class="c-card"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><small>Ubicación</small><strong>CABA · Presencial y virtual</strong></span></div>
+        <div class="c-card"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><small>Ubicación</small><strong>Microcentro, CABA · Cerca de Tribunales</strong></span></div>
       </div>
     </div>
   </section>
@@ -618,7 +624,7 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="#inicio"><span class="brand-rule" aria-hidden="true"></span><span><small>Estudio Jurídico</small><strong>ARIAS <span>FIGUEROA</span></strong></span></a>
+        <a class="brand" href="#inicio"><span class="brand-rule" aria-hidden="true"></span><span><small>Estudio Jurídico</small><strong>ARIAS · <span>FIGUEROA CAMPO</span></strong></span></a>
         <p>Abogados de Familia y Laboral en la Ciudad de Buenos Aires. Atención cercana, clara y comprometida.</p>
       </div>
       <div>
@@ -626,7 +632,8 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
         <ul>
           <li><a href="https://wa.me/5491139750033" data-wa="" data-area="footer">WhatsApp: 11 3975-0033</a></li>
           <li><a href="mailto:estudioariasfigueroa@gmail.com">estudioariasfigueroa@gmail.com</a></li>
-          <li>CABA · Presencial y virtual</li>
+          <li>Microcentro, CABA · Cerca de Tribunales</li>
+          <li>Presencial y virtual · Coordinamos el día por WhatsApp</li>
         </ul>
       </div>
       <div>
@@ -642,7 +649,7 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span class="year">2026</span> Estudio Jurídico Arias Figueroa Campo</span>
+      <span>© <span class="year">2026</span> Estudio Jurídico Arias - Figueroa Campo</span>
       <a class="credit" href="https://iuremarketingabogados.com.ar/" target="_blank" rel="noopener">Diseño &amp; creación web · IURE</a>
     </div>
   </div>
