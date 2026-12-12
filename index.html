@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="hero.webp">
+<link rel="preload" as="image" href="hero-fondo.webp">
 <style>
 :root{
   --green:#20382F;--green-2:#52685C;--deep:#142820;
@@ -93,7 +93,9 @@ body.menu-open{overflow:hidden}
 /* Hero */
 .hero{position:relative;isolation:isolate;margin-top:calc(-1 * var(--header-h));padding:calc(var(--header-h) + 56px) 0 96px;min-height:100vh;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--deep)}
 .hero-media{position:absolute;inset:0;z-index:-2}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% center}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:translate3d(calc(var(--mx,0) * -10px),calc(var(--my,0) * -8px + var(--sy,0px) * .3),0) scale(1.1);will-change:transform}
+.hero-bg[src="hero.webp"]{object-position:72% center}
+.hero-people{display:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,40,32,.72) 0%,rgba(20,40,32,.86) 100%)}
 .hero-frame{position:absolute;inset:calc(var(--header-h) + 10px) 10px 10px;border:1px solid rgba(213,188,137,.35);border-radius:4px;pointer-events:none;z-index:-1}
 .hero-motto{display:none}
@@ -125,8 +127,14 @@ body.menu-open{overflow:hidden}
 .about{display:grid;gap:56px;align-items:center}
 .frame{position:relative;isolation:isolate;max-width:min(440px,calc(100% - 18px));width:100%}
 .frame::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);border-radius:var(--radius);z-index:-1}
-.frame img,.frame .ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);background:var(--cream)}
-.frame img[src="hero.webp"]{object-position:82% center}
+.frame img,.frame .ph{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);background:var(--cream)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:540px;width:100%}
+.member{margin:0}
+.member .frame{max-width:calc(100% - 12px)}
+.member .frame::after{inset:12px -12px -12px 12px}
+.member figcaption{margin-top:26px}
+.member strong{display:block;font:500 20px/1.2 var(--serif);color:var(--green)}
+.member span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
 .ph{display:none;align-items:center;justify-content:center;color:var(--green-2);font-size:14px;letter-spacing:.12em;text-transform:uppercase;border:1px dashed rgba(82,104,92,.4)}
 .is-missing img{display:none}.is-missing .ph{display:flex}
 .about-copy p{margin-top:18px;color:var(--muted);max-width:560px}
@@ -181,7 +189,8 @@ body.menu-open{overflow:hidden}
 .human h2{color:var(--cream)}
 .human h2 em{color:var(--gold-2)}
 .human p{margin-top:20px;color:rgba(241,235,221,.82);font-size:18px;max-width:620px}
-.human .frame{max-width:min(240px,calc(100% - 18px))}
+.human .frame{max-width:calc(100% - 18px)}
+.human .frame img,.human .frame .ph{aspect-ratio:3/2}
 .human .frame::after{border-color:var(--gold-2)}
 .human .frame img{background:rgba(255,255,255,.04)}.human .ph{background:rgba(255,255,255,.04);color:var(--gold-2);border-color:rgba(213,188,137,.4)}
 
@@ -199,6 +208,18 @@ body.menu-open{overflow:hidden}
 .checks{list-style:none;padding:0;margin:40px auto 0;max-width:560px;text-align:left;display:grid;gap:4px}
 .checks li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);font-size:18px}
 .checks .icon{color:var(--green-2);margin-top:3px;width:22px;height:22px}
+
+/* Opiniones */
+.reviews-grid{display:grid;gap:16px;margin-top:48px}
+.review{margin:0;padding:26px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 20px rgba(32,56,47,.05)}
+.review-head{display:flex;align-items:center;gap:12px}
+.review-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--green-2);color:#fff;font:500 18px/1 var(--serif)}
+.review strong{display:block;font:500 18px/1.2 var(--serif);color:var(--green)}
+.review small{font-size:13px;color:var(--muted)}
+.stars{display:flex;gap:2px;margin:16px 0 10px}
+.stars svg{width:18px;height:18px;fill:#F5B301}
+.review blockquote{margin:0;font-size:16px;line-height:1.6;color:#3F453E}
+@media (min-width:768px){.reviews-grid{grid-template-columns:repeat(3,1fr)}}
 
 /* FAQ */
 .faq-list{max-width:780px;margin:48px auto 0;border-top:1px solid var(--line)}
@@ -286,7 +307,9 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
   .hero::before{background:linear-gradient(90deg,rgba(20,40,32,.94) 0%,rgba(20,40,32,.82) 38%,rgba(20,40,32,.35) 68%,rgba(20,40,32,.08) 100%)}
   .about{grid-template-columns:.85fr 1fr;gap:96px}
   .areas-grid{grid-template-columns:repeat(4,1fr)}
-  .human-grid{grid-template-columns:1fr 32%;gap:96px}.human .frame{max-width:300px}
+  .human-grid{grid-template-columns:1fr 46%;gap:80px}.human .frame{max-width:calc(100% - 18px)}
+  .hero-people{display:block;position:absolute;right:7%;bottom:0;height:86%;width:auto;max-width:46%;object-fit:contain;object-position:bottom;transform:translate3d(calc(var(--mx,0) * 16px),calc(var(--my,0) * 8px + var(--sy,0px) * .12),0);will-change:transform;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+  .member:nth-child(2){margin-top:56px}
   .human .frame{justify-self:end}
 }
 @media (prefers-reduced-motion:reduce){
@@ -341,6 +364,7 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.7L16.5 9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-family" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><circle cx="12" cy="13" r="1.8"/><path d="M3.5 20v-3.5A3.5 3.5 0 0 1 7 13h2M20.5 20v-3.5A3.5 3.5 0 0 0 17 13h-2M9 20v-1.5a3 3 0 0 1 6 0V20"/></symbol>
   <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M11 12.5v2h2v-2"/></symbol>
@@ -371,7 +395,10 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
 <main id="main">
   <!-- HERO -->
   <section class="hero" id="inicio" aria-labelledby="hero-title">
-    <div class="hero-media"><img src="hero.webp" alt="" width="1672" height="941" fetchpriority="high"></div>
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-bg" src="hero-fondo.webp" alt="" width="1920" height="1080" fetchpriority="high" onerror="this.onerror=null;this.src='hero.webp'">
+      <img class="hero-people" src="hero-personas.webp" alt="" width="900" height="930" onerror="this.remove()">
+    </div>
     <span class="hero-frame" aria-hidden="true"></span>
     <span class="hero-dots" aria-hidden="true"></span>
     <p class="hero-motto" aria-hidden="true">Id quod iustum est</p>
@@ -399,14 +426,19 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
   <!-- EL ESTUDIO -->
   <section class="section" id="estudio">
     <div class="wrap about">
-      <div class="frame reveal">
-        <img src="hero.webp" alt="Brenda Arias y Santiago Figueroa Campo, abogados del estudio" width="880" height="1100" loading="lazy">
-        <div class="ph">Foto del equipo</div>
+      <div class="team reveal">
+        <figure class="member">
+          <div class="frame"><img src="brenda.webp" alt="Dra. Brenda Arias" width="800" height="1000" loading="lazy"><div class="ph">Foto de Brenda</div></div>
+          <figcaption><strong>Dra. Brenda Arias</strong><span>Derecho de Familia</span></figcaption>
+        </figure>
+        <figure class="member">
+          <div class="frame"><img src="santiago.webp" alt="Dr. Santiago Figueroa Campo" width="800" height="1000" loading="lazy"><div class="ph">Foto de Santiago</div></div>
+          <figcaption><strong>Dr. Santiago Figueroa Campo</strong><span>Derecho del Trabajo</span></figcaption>
+        </figure>
       </div>
       <div class="about-copy reveal">
         <p class="kicker">El Estudio</p>
         <h2>Un estudio que te escucha antes de actuar.</h2>
-        <p class="names">Brenda Arias · Santiago Figueroa Campo</p>
         <!-- PROVISORIO: reemplazar con la bio real (formación, años de experiencia, matrícula) -->
         <p>Somos un estudio especializado en Derecho de Familia y Derecho Laboral, con práctica integral en otras áreas del derecho.</p>
         <p>Analizamos cada caso en detalle, porque detrás de cada consulta hay una persona y una historia. Trabajamos con compromiso profesional y también humano.</p>
@@ -525,7 +557,7 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
         <p>Sabemos que quien nos consulta suele estar atravesando un momento difícil. Por eso no trabajamos en serie: escuchamos, explicamos con palabras claras y te mantenemos al tanto de cada avance.</p>
       </div>
       <div class="frame reveal">
-        <img src="hero.webp" alt="Atención personalizada en el estudio" width="600" height="750" loading="lazy">
+        <img src="cercania.webp" alt="Dra. Brenda Arias y Dr. Santiago Figueroa Campo trabajando en un caso" width="1500" height="1000" loading="lazy">
         <div class="ph">Foto del estudio</div>
       </div>
     </div>
@@ -563,6 +595,34 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
     </div>
   </section>
 
+  <!-- TESTIMONIOS -->
+  <section class="section reviews" id="opiniones">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="kicker">Opiniones</p>
+        <h2>Lo que dicen quienes nos consultaron</h2>
+      </div>
+      <!-- PROVISORIO: cargar los mensajes de agradecimiento (con consentimiento del cliente) -->
+      <div class="reviews-grid">
+        <figure class="review reveal">
+          <div class="review-head"><span class="review-avatar" aria-hidden="true">A</span><figcaption><strong>[Nombre o iniciales]</strong><small>Cliente del estudio</small></figcaption></div>
+          <div class="stars" role="img" aria-label="5 de 5 estrellas"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <blockquote>[Mensaje de agradecimiento del cliente]</blockquote>
+        </figure>
+        <figure class="review reveal">
+          <div class="review-head"><span class="review-avatar" aria-hidden="true">A</span><figcaption><strong>[Nombre o iniciales]</strong><small>Cliente del estudio</small></figcaption></div>
+          <div class="stars" role="img" aria-label="5 de 5 estrellas"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <blockquote>[Mensaje de agradecimiento del cliente]</blockquote>
+        </figure>
+        <figure class="review reveal">
+          <div class="review-head"><span class="review-avatar" aria-hidden="true">A</span><figcaption><strong>[Nombre o iniciales]</strong><small>Cliente del estudio</small></figcaption></div>
+          <div class="stars" role="img" aria-label="5 de 5 estrellas"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <blockquote>[Mensaje de agradecimiento del cliente]</blockquote>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section" id="preguntas">
     <div class="wrap">
@@ -570,23 +630,26 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
         <p class="kicker">Preguntas frecuentes</p>
         <h2>Antes de consultarnos</h2>
       </div>
-      <!-- PROVISORIO: reemplazar con las preguntas reales del estudio -->
       <div class="faq-list reveal">
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-1">¿Atienden de forma presencial o virtual?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="faq-a" id="faq-1"><p>De las dos formas. Podés venir al estudio, en el Microcentro porteño, cerca de Tribunales, o hacer la consulta de forma virtual, desde donde estés. El día y el horario los coordinamos por WhatsApp.</p></div>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-1">¿Cuándo corresponde pedir cuota alimentaria?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq-1"><p>La cuota alimentaria no es “una ayuda”: es un derecho del niño/a o adolescente. Corresponde pedirla si hay hijxs y el aporte no es suficiente o no existe. El cuidado diario tiene valor económico y, si recae principalmente en uno de los progenitores, corresponde que sea contemplado en el aporte. También incluye gastos ordinarios de educación, salud, vivienda, alimentación, vestimenta, actividades y otros ítems.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-2">¿Cómo hago una consulta?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="faq-a" id="faq-2"><p>Escribinos por WhatsApp contándonos brevemente tu situación y coordinamos el próximo paso.</p></div>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-2">¿Cómo se calcula la cuota alimentaria?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq-2"><p>Se determina considerando dos ejes: las necesidades del niño/a o adolescente (alimentación, educación, salud, vivienda, actividades, etc.) y la capacidad económica del obligado (ingresos, trabajo, bienes y nivel de vida).</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-3">¿Qué tengo que tener para la primera consulta?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="faq-a" id="faq-3"><p>La documentación relacionada con tu caso. Si no la tenés completa, igual podemos empezar: te orientamos sobre qué hace falta.</p></div>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-3">¿Qué es el plan de parentalidad?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq-3"><p>Es una herramienta para organizar la vida familiar diaria y evitar conflictos. En la práctica implica, entre otras cosas: tomar decisiones relevantes sobre educación y salud; asegurar cuidado, contención y desarrollo integral; administrar cuestiones importantes vinculadas a la vida del niño/a o adolescente, y respetar el derecho a mantener los vínculos familiares. Trabajamos en cada detalle. ¿Tenés dudas? Consultanos.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-4">¿Atienden fuera de CABA?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="faq-a" id="faq-4"><p>Sí. Atendemos consultas de todo el AMBA y, de forma virtual, desde cualquier lugar.</p></div>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-4">Murió un familiar: ¿qué hago primero? ¿Se puede vender una casa que está en sucesión?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq-4"><p>Cuando fallece un familiar, el primer momento es de mucho dolor y también de desorientación. Hay cosas urgentes y cosas que pueden esperar, y te contamos cuáles son. Si le tenés miedo al trámite de la sucesión, es más frecuente de lo que creés, y más simple de afrontar también: cada caso es distinto y muchos de estos miedos se disuelven con información clara y acompañamiento profesional. Escribinos.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-5">¿Atienden de forma presencial o virtual?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq-5"><p>De las dos formas. Podés venir al estudio, en el Microcentro porteño, cerca de Tribunales, o hacer la consulta de forma virtual, desde donde estés. El día y el horario los coordinamos por WhatsApp.</p></div>
         </div>
       </div>
     </div>
@@ -755,6 +818,22 @@ a.c-card:hover{border-color:var(--gold);transform:translateY(-3px)}
     const miss=()=>img.parentElement.classList.add('is-missing');
     if(img.complete&&!img.naturalWidth)miss(); else img.addEventListener('error',miss);
   });
+  // Hero con profundidad: capas que siguen al mouse y al scroll
+  const hero=document.querySelector('.hero');
+  if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let tx=0,ty=0,x=0,y=0,sy=0,raf=0;
+    const loop=()=>{
+      x+=(tx-x)*.08; y+=(ty-y)*.08;
+      hero.style.setProperty('--mx',x.toFixed(3)); hero.style.setProperty('--my',y.toFixed(3)); hero.style.setProperty('--sy',sy+'px');
+      raf=(Math.abs(tx-x)>.002||Math.abs(ty-y)>.002)?requestAnimationFrame(loop):0;
+    };
+    const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+    if(matchMedia('(pointer:fine)').matches){
+      hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;kick();});
+      hero.addEventListener('pointerleave',()=>{tx=0;ty=0;kick();});
+    }
+    addEventListener('scroll',()=>{if(scrollY<innerHeight*1.2){sy=scrollY;kick();}},{passive:true});
+  }
   // Reveal
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
