@@ -403,6 +403,15 @@ body.menu-open{overflow:hidden}
 .wiz-err:empty,.wiz-status:empty{display:none}
 .wiz-status{margin-top:10px;font-size:14px;color:var(--green-2)}
 #wiz-send[aria-busy="true"]{opacity:.6;pointer-events:none}
+.wiz-done{text-align:center;padding:12px 0 4px}
+.wiz-done-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#E7F5E9;color:#1E7C50}
+.wiz-done-icon .icon{width:34px;height:34px}
+.wiz-done.is-error .wiz-done-icon{background:#FBEAEA;color:#9B2C2C}
+.wiz-done.is-error .wiz-done-icon .icon{transform:rotate(45deg)}
+.wiz-code{font:500 28px/1 var(--serif);letter-spacing:.08em;color:var(--green);margin:12px 0 8px}
+.wiz-code:empty{display:none}
+.wiz-done .wiz-sub{margin-bottom:0}
+.wiz-done .btn{margin-top:22px}
 @media (max-width:767px){
   .wiz{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92dvh}
   .wiz-foot .btn{width:100%}
@@ -769,6 +778,15 @@ body.menu-open{overflow:hidden}
         <a class="btn btn-wa" id="wiz-send" href="https://wa.me/5491139750033" target="_blank" rel="noopener" data-area="asistente"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</a>
       </div>
     </div>
+    <div class="wiz-step" data-step="4" hidden>
+      <div class="wiz-done" id="wiz-done">
+        <span class="wiz-done-icon" aria-hidden="true"><svg class="icon"><use id="wiz-done-use" href="#i-check"/></svg></span>
+        <h2 id="wiz-t4">¡Listo! Recibimos tus archivos</h2>
+        <p class="wiz-code" id="wiz-code"></p>
+        <p class="wiz-sub" id="wiz-done-text">Te llevamos a WhatsApp para enviar tu mensaje…</p>
+        <a class="btn btn-wa" id="wiz-open" href="https://wa.me/5491139750033" data-area="asistente-confirmacion"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Abrir WhatsApp</a>
+      </div>
+    </div>
   </div>
 </dialog>
 
@@ -838,10 +856,9 @@ body.menu-open{overflow:hidden}
   const PREFIX='AF-', MAX_FILES=5, MAX_PDF=5*1024*1024, MAX_TOTAL=6*1024*1024;
   const fileI=$('wiz-file'), fileList=$('wiz-filelist'), consentRow=$('wiz-consent-row'), consent=$('wiz-consent'), sendBtn=$('wiz-send');
   const err=t=>{$('wiz-err').textContent=t||'';}, status=t=>{$('wiz-status').textContent=t||'';};
-  let picked=[], uploaded=false;
+  let picked=[], redirect=0;
   $('wiz-upload').hidden=!UPLOAD_URL;
-  const sendLabel=t=>{sendBtn.lastChild.textContent=t;};
-  const resetSend=()=>{uploaded=false;sendLabel('Enviar por WhatsApp');status();};
+  const resetSend=()=>{status();};
   const newCode=()=>PREFIX+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
   const toBase64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob);});
   async function prepare(f){
@@ -871,7 +888,7 @@ body.menu-open{overflow:hidden}
   });
   consent.addEventListener('change',()=>err());
   sendBtn.addEventListener('click',async e=>{
-    if(!UPLOAD_URL||!picked.length||uploaded){setTimeout(()=>wiz.close(),300);return;}
+    if(!UPLOAD_URL||!picked.length){setTimeout(()=>wiz.close(),300);return;}
     e.preventDefault();
     if($('wiz-website').value)return;
     if(!consent.checked){err('Para enviar los archivos, aceptá el consentimiento.');return;}
@@ -888,9 +905,19 @@ body.menu-open{overflow:hidden}
       status(er.message==='size'?'Un PDF supera los 5 MB. Podés mandarlo por WhatsApp.':er.message==='total'?'Los archivos pesan demasiado. Podés mandarlos por WhatsApp.':'No se pudieron enviar los archivos. Mandalos por WhatsApp.');
     }
     const extra=ok?'\n\nAdjunté '+(n===1?'1 archivo':n+' archivos')+' por la web (código '+code+').':'\n\nNo pude subir los archivos por la web, se los mando por acá.';
-    sendBtn.href='https://wa.me/'+WA+'?text='+encodeURIComponent(st.msg+extra);
-    uploaded=true; sendBtn.removeAttribute('aria-busy'); sendLabel('Abrir WhatsApp');
+    const url='https://wa.me/'+WA+'?text='+encodeURIComponent(st.msg+extra), open=$('wiz-open');
+    open.href=url; open.dataset.area='asistente-'+st.c+'-confirmacion';
+    $('wiz-done').classList.toggle('is-error',!ok);
+    $('wiz-done-use').setAttribute('href',ok?'#i-check':'#i-plus');
+    $('wiz-t4').textContent=ok?'¡Listo! Recibimos tus archivos':'No pudimos subir los archivos';
+    $('wiz-code').textContent=ok?code:'';
+    $('wiz-done-text').textContent=ok?'Te llevamos a WhatsApp para enviar tu mensaje…':'Te llevamos a WhatsApp para que los mandes por ahí…';
+    sendBtn.removeAttribute('aria-busy'); status(); go(4); open.focus();
+    clearTimeout(redirect);
+    redirect=setTimeout(()=>{track('whatsapp_click',{wa_area:'asistente-'+st.c+'-auto'});location.href=url;},2000);
   });
+  $('wiz-open').addEventListener('click',()=>clearTimeout(redirect));
+  wiz.addEventListener('close',()=>clearTimeout(redirect));
   [nameI,detI].forEach(i=>i.addEventListener('input',()=>{build();resetSend();}));
   wiz.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>go(st.n-1)));
   wiz.querySelector('[data-close]').addEventListener('click',()=>wiz.close());
