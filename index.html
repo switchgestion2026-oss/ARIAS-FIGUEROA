@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PK4HF9SR"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date()); </script>
+<script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});   try { if (localStorage.getItem('af-cookies') === 'si') gtag('consent', 'update', {ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'}); } catch (e) {} </script> <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PK4HF9SR"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date()); </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -260,7 +260,7 @@ body.menu-open{overflow:hidden}
 .credit{opacity:.7}
 .credit:hover{opacity:1}
 
-/* WhatsApp flotante */
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:70;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;max-width:720px;margin:0 auto;padding:16px 20px;background:var(--deep);color:var(--cream);border:1px solid var(--gold);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.5} .cookies[hidden]{display:none} .cookies p{flex:1 1 260px;margin:0} .cookies a{color:var(--gold-2);text-decoration:underline} .cookies-actions{display:flex;gap:10px} .cookies button{min-height:40px;padding:0 18px;border-radius:999px;font:500 15px/1 var(--serif);cursor:pointer;border:1px solid var(--gold-2)} .cookies .ck-yes{background:var(--gold);color:var(--deep);border-color:var(--gold)} .cookies .ck-no{background:none;color:var(--cream)}  /* WhatsApp flotante */
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;box-shadow:0 8px 24px rgba(20,40,32,.3);transition:transform .2s}
 .wa-float:hover{transform:scale(1.07)}
 .wa-float .icon{width:30px;height:30px}
@@ -724,7 +724,7 @@ body.menu-open{overflow:hidden}
   </div>
 </dialog>
 
-<a class="wa-float" href="https://wa.me/5491139750033" data-wa="" data-area="flotante" aria-label="Consultá por WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg></a>
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>   <p>Usamos cookies para medir las visitas y mejorar nuestros anuncios. <a href="legal.html#privacidad">Más información</a></p>   <div class="cookies-actions">     <button type="button" class="ck-no">Rechazar</button>     <button type="button" class="ck-yes">Aceptar</button>   </div> </div> <script> {   const box = document.getElementById('cookies');   let saved = null;   try { saved = localStorage.getItem('af-cookies'); } catch (e) {}   if (!saved) box.hidden = false;   const decide = (ok) => {     try { localStorage.setItem('af-cookies', ok ? 'si' : 'no'); } catch (e) {}     if (ok) gtag('consent', 'update', {ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'});     box.hidden = true;   };   box.querySelector('.ck-yes').addEventListener('click', () => decide(true));   box.querySelector('.ck-no').addEventListener('click', () => decide(false)); } </script>  <a class="wa-float" href="https://wa.me/5491139750033" data-wa="" data-area="flotante" aria-label="Consultá por WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <script>
 (()=>{
