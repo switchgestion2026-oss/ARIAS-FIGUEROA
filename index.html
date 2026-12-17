@@ -834,7 +834,7 @@ body.menu-open{overflow:hidden}
     const send=$('wiz-send');send.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);send.dataset.area='asistente-'+st.c;
   };
   // Adjuntos: suben a Drive por Apps Script. Si UPLOAD_URL está vacío, el bloque queda oculto.
-  const UPLOAD_URL='';
+  const UPLOAD_URL='https://script.google.com/macros/s/AKfycbyQ3claVhMWBzfUbeNSDkSzaT6bH-PmFBvErwOISbESkfCQGAV2Z70c48HBH6Xl5lRLqQ/exec';
   const PREFIX='AF-', MAX_FILES=5, MAX_PDF=5*1024*1024, MAX_TOTAL=6*1024*1024;
   const fileI=$('wiz-file'), fileList=$('wiz-filelist'), consentRow=$('wiz-consent-row'), consent=$('wiz-consent'), sendBtn=$('wiz-send');
   const err=t=>{$('wiz-err').textContent=t||'';}, status=t=>{$('wiz-status').textContent=t||'';};
